@@ -1,0 +1,58 @@
+Thông số màn hình 720x1080 adb shell wm size reset
+Quay lại (Back)	adb shell input keyevent 4
+Mở đa nhiệm (Recent Apps)	adb shell input keyevent 187
+Bật/Tắt màn hình (Power)	adb shell input keyevent 26
+Mở thông báo	adb shell service call statusbar 1
+Bật đường link bằng code adb shell am start -a android.intent.action.VIEW -d "https://www.tiktok.com/"
+
+Step đăng xuất tik tiktok
+
+Bước 1 Bật đường link https://www.tiktok.com/
+
+Bước 2 Gửi lệnh: adb shell input tap 630 928 Nhấn vào icon Hồ sơ
+                 adb shell input tap 643 120 Nhấn vào dấu 3 /// 
+                 adb shell input swipe 382 923 643 120 10 lướt tìm bánh răng
+                 adb shell input tap 518 809 Nhấn vào bánh răng
+                 adb shell input swipe 382 923 643 120 10 lướt tìm Đăng xuất
+                 adb shell input
+
+
+
+    time.sleep(3)
+    run_adb_command('adb pull /sdcard/view.xml .');json_output = json.loads(xml_to_json('view.xml'))
+
+    #for i in json.loads(json_output):
+    #    x,y= (((i['bounds'].split(']')[0])[1:99]).split(','))
+    #    print (x,y)
+    #    
+    #    run_adb_command(f'adb shell input tap {x} {y}')
+    #
+    #$   i=input()
+        #i=input(str(x)+str(y))
+    posision_located=[element['bounds'] for element in json_output if element['resource-id']=='com.ss.android.ugc.trill:id/hko'][0]
+    x,y= (((posision_located.split(']')[0])[1:99]).split(','))
+    run_adb_command(f'adb shell input tap {x} {y}')
+    run_adb_command('adb shell input swipe 382 923 643 120 10')
+    time.sleep(3)
+    run_adb_command('adb pull /sdcard/view.xml .');json_output = json.loads(xml_to_json('view.xml'))
+    posision_located=[element['bounds'] for element in json_output if element['resource-id']=='com.ss.android.ugc.trill:id/nlf'][0]
+    x,y= (((posision_located.split(']')[0])[1:99]).split(','))
+    run_adb_command(f'adb shell input tap {x} {y}')
+    #Update màn hình 
+    time.sleep(3)
+    run_adb_command('adb shell input swipe 382 923 643 120 10')
+    time.sleep(3)
+    run_adb_command('adb pull /sdcard/view.xml .');json_output = json.loads(xml_to_json('view.xml'))
+    posision_located=[element['bounds'] for element in json_output if element['resource-id']=='com.ss.android.ugc.trill:id/gw4'][0]
+    x,y= (((posision_located.split(']')[0])[1:99]).split(','))
+    run_adb_command(f'adb shell input tap {x} {y}')
+    #time.sleep(3)
+    run_adb_command('adb pull /sdcard/view.xml .');json_output = json.loads(xml_to_json('view.xml'))
+    for i in (json_output):
+        x,y= (((i['bounds'].split(']')[0])[1:99]).split(','))
+        print (x,y)
+        
+        run_adb_command(f'adb shell input tap {x} {y}')
+
+        i=input()
+    posision_located=[element['bounds'] for element in json_output if element['resource-id']=='com.ss.android.ugc.trill:id/nlf'][0]
